@@ -1,1 +1,12 @@
-
+{
+  "title": "FSP-KDF v2: Reference Implementation & Verification Suite",
+  "description": "<p>A reference key derivation function and its verification suite. FSP-KDF uses Gamma-function coordinates as a deterministic context-binding layer before PBKDF2-HMAC-SHA256 (500,000 iterations, 32-byte key). Includes canonical Python implementation, test vectors, avalanche analysis, brute-force timing, and constant-time comparison. This is not a cryptographic breakthrough; security relies on passphrase entropy, salt, and standard PBKDF2-HMAC-SHA256. Intended for defensive applications and independent technical review.</p>",
+  "creators": [
+    {"name": "Baraka, Mohamed Eid Abdel Aleem", "orcid": "0009-0006-4478-0450"}
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": ["KDF", "PBKDF2", "reference implementation", "test vectors", "FSP"]
+}
