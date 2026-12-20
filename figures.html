@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figures — F.S.P Master Equation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+  :root {
+    --bg: #030712;
+    --bg-2: #0b1220;
+    --cyan: #38bdf8;
+    --gold: #D4AF37;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: rgba(56,189,248,0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(2,4,10,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56,189,248,0.15);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  .topbar a:hover { color: var(--gold); }
+  .topbar .brand { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1px; color: var(--muted); }
+
+  header.page {
+    text-align: center;
+    padding: 60px 24px 30px;
+    background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.12) 0%, transparent 60%);
+  }
+  header.page h1 {
+    font-family: 'Space Grotesk', 'Cairo', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    background: linear-gradient(135deg, #fff, var(--cyan), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  header.page p { color: var(--muted); max-width: 720px; margin: 0 auto; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .fig-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 28px;
+    margin-bottom: 60px;
+  }
+  @media (max-width: 560px) {
+    .fig-grid { grid-template-columns: 1fr; }
+  }
+  .fig-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .fig-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(56,189,248,0.2);
+  }
+  .fig-card img {
+    width: 100%;
+    display: block;
+    background: #fff;
+  }
+  .fig-card figcaption {
+    padding: 14px 18px 18px;
+    background: var(--bg-2);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .fig-card figcaption b { color: var(--gold); }
+  .fig-card .fig-title {
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .fig-card .fig-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .fig-card .fig-actions a {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+    border: 1px solid rgba(56,189,248,0.4);
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: 0.25s;
+  }
+  .fig-card .fig-actions a:hover {
+    background: rgba(56,189,248,0.15);
+    border-color: var(--cyan);
+  }
+
+  footer.page {
+    border-top: 1px solid rgba(148,163,184,0.15);
+    padding: 30px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer.page a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html">← الرئيسية</a>
+  <div class="brand">F.S.P · FIGURES</div>
+  <a href="https://github.com/mohamedbaraka545moon-cmd/forbidden-space" target="_blank">GitHub</a>
+</div>
+
+<header class="page">
+  <h1>الرسوم البيانية الأكاديمية</h1>
+  <p>
+    ستة رسوم من توليد سكربت Python المرجعي — بدقة 600 dpi ونسخة PDF متجهية — تصف المعادلة الماستر،
+    رتبة التماس، سطح المساحة المحرمة، كثافة الأصفار، ومنخل فيبوناتشي.
+  </p>
+</header>
+
+<div class="container">
+  <div class="fig-grid">
+
+    <figure class="fig-card">
+      <img src="figures/fig1_master_plateau.png" alt="Master equation y_m(x) with m=2">
+      <figcaption>
+        <span class="fig-title">Figure 1 — Master equation with m=2</span>
+        <b>المعادلة الماستر:</b> \( y_2(x)=-\sin^4(\Phi(x))/\cosh(x) \). النقاط الذهبية عند الأعداد الأولية (2, 3, 5, 7, 11, 13) حيث تنعدم الدالة. النقاط البيضاء عند الأعداد الصحيحة المركبة (4, 6, 8, 9, 10, 12).
+        <div class="fig-actions">
+          <a href="figures/fig1_master_plateau.png" target="_blank">PNG 600dpi</a>
+          <a href="figures/fig1_master_plateau.pdf" target="_blank">PDF</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig-card">
+      <img src="figures/fig2_tangency_order.png" alt="Tangency order m=1 vs m=2">
+      <figcaption>
+        <span class="fig-title">Figure 2 — Tangency order at primes (m=1 vs m=2)</span>
+        <b>مقارنة رتبة التماس:</b> عند \( m=1 \) تكون \( y_1(p)=y_1'(p)=0 \) لكن \( y_1''(p)\ne0 \). عند \( m=2 \) تنعدم المشتقات حتى الرتبة 3.
+        <div class="fig-actions">
+          <a href="figures/fig2_tangency_order.png" target="_blank">PNG 600dpi</a>
+          <a href="figures/fig2_tangency_order.pdf" target="_blank">PDF</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig-card">
+      <img src="figures/fig3_forbidden_space.png" alt="Forbidden Space surface y+z=-sech(x)">
+      <figcaption>
+        <span class="fig-title">Figure 3 — Forbidden Space surface</span>
+        <b>سطح المساحة المحرمة:</b> \( y+z=-\operatorname{sech}(x) \) مع مسار \( (y_2,z_2) \) باللون الذهبي. النقاط الذهبية عند الأعداد الأولية.
+        <div class="fig-actions">
+          <a href="figures/fig3_forbidden_space.png" target="_blank">PNG 600dpi</a>
+          <a href="figures/fig3_forbidden_space.pdf" target="_blank">PDF</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig-card">
+      <img src="figures/fig4_real_zeros.png" alt="Convexity of Gamma(x)+1-kx">
+      <figcaption>
+        <span class="fig-title">Figure 4 — Convexity of h_k(x)=Γ(x)+1−kx</span>
+        <b>تحدّب الدالة:</b> لكل \( k \)، دالة \( h_k \) محدبة تماماً على \( (0,\infty) \)، فلها على الأكثر جذران حقيقيان. مثال \( k=5 \): \( x=5 \) وجذر غير نسبي في \( (1/2, 1) \).
+        <div class="fig-actions">
+          <a href="figures/fig4_real_zeros.png" target="_blank">PNG 600dpi</a>
+          <a href="figures/fig4_real_zeros.pdf" target="_blank">PDF</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig-card">
+      <img src="figures/fig5_fibonacci_sieve.png" alt="Fibonacci sieve f(x)">
+      <figcaption>
+        <span class="fig-title">Figure 5 — Fibonacci sieve</span>
+        <b>منخل فيبوناتشي:</b> \( f(x)=-\sin^4(\pi\sqrt{5x^2+4})\sin^4(\pi\sqrt{5x^2-4})/\cosh(x) \). النقاط الذهبية عند أعداد فيبوناتشي (1, 2, 3, 5, 8, 13).
+        <div class="fig-actions">
+          <a href="figures/fig5_fibonacci_sieve.png" target="_blank">PNG 600dpi</a>
+          <a href="figures/fig5_fibonacci_sieve.pdf" target="_blank">PDF</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig-card">
+      <img src="figures/fig6_real_zero_density.png" alt="Density of real zeros ~ Gamma(N)">
+      <figcaption>
+        <span class="fig-title">Figure 6 — Density of real zeros</span>
+        <b>كثافة الأصفار الحقيقية:</b> عدد أصفار \( y_2 \) في \( [N, N+1] \) ينمو مثل \( \Gamma(N) \).
+        <div class="fig-actions">
+          <a href="figures/fig6_real_zero_density.png" target="_blank">PNG 600dpi</a>
+          <a href="figures/fig6_real_zero_density.pdf" target="_blank">PDF</a>
+        </div>
+      </figcaption>
+    </figure>
+
+  </div>
+</div>
+
+<footer class="page">
+  © 2026 محمد عيد عبد العليم بركة · جميع الحقوق محفوظة ·
+  <a href="https://orcid.org/0009-0006-4478-0450" target="_blank">ORCID</a>
+</footer>
+
+</body>
+</html>
