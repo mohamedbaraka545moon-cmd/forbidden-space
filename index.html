@@ -38,7 +38,6 @@
     overflow-x: hidden;
   }
 
-  /* ===== HERO ===== */
   .hero {
     position: relative;
     min-height: 100vh;
@@ -147,7 +146,6 @@
     50% { transform: translateX(-50%) translateY(8px); }
   }
 
-  /* ===== SECTIONS ===== */
   .section {
     padding: 100px 24px;
     max-width: 1200px;
@@ -168,7 +166,6 @@
     font-size: 16px;
   }
 
-  /* ===== PILLARS ===== */
   .pillars {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -222,7 +219,6 @@
     font-size: 15px;
   }
 
-  /* ===== THEOREMS ===== */
   .theorems-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -250,7 +246,6 @@
     line-height: 1.8;
   }
 
-  /* ===== APPLICATIONS ===== */
   .apps-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -304,7 +299,6 @@
     font-weight: 700;
   }
 
-  /* ===== PUBLICATIONS ===== */
   .pub-list {
     list-style: none;
     max-width: 820px;
@@ -354,7 +348,6 @@
     color: #000;
   }
 
-  /* ===== FOOTER ===== */
   footer {
     border-top: 1px solid rgba(148,163,184,0.15);
     padding: 40px 24px;
@@ -374,10 +367,6 @@
     font-size: 13px;
   }
 
-  /* Scroll reveal helper */
-  .reveal { opacity: 0; transform: translateY(30px); transition: 0.6s; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
   @media (max-width: 640px) {
     .section { padding: 70px 20px; }
     .pub-list li { flex-direction: column; align-items: flex-start; }
@@ -386,7 +375,6 @@
 </head>
 <body>
 
-<!-- ===== HERO ===== -->
 <section class="hero">
   <canvas id="scene"></canvas>
   <div class="hero-content">
@@ -402,14 +390,13 @@
 
     <div class="cta">
       <a href="technical-note.pdf" target="_blank" class="btn btn-primary">📄 اقرأ الملاحظة التقنية</a>
-       <a href="figures.html" class="btn btn-ghost">📊 الرسوم البيانية</a> 
+      <a href="figures.html" class="btn btn-ghost">📊 الرسوم البيانية</a>
       <a href="#pillars" class="btn btn-ghost">استكشف ↓</a>
     </div>
   </div>
   <div class="scroll-hint">↓</div>
 </section>
 
-<!-- ===== PILLARS ===== -->
 <section class="section" id="pillars">
   <h2>الأعمدة الثلاثة للنموذج</h2>
   <p class="subtitle">بناء رياضي واحد يربط الأولية بفيبوناتشي عبر هندسة مستمرة</p>
@@ -438,7 +425,6 @@
   </div>
 </section>
 
-<!-- ===== THEOREMS ===== -->
 <section class="section" id="theorems">
   <h2>المبرهنات الرئيسية</h2>
   <p class="subtitle">نتائج قابلة للتحقق والإثبات — بلا ادعاءات تتجاوز ما يمكن قياسه</p>
@@ -474,7 +460,6 @@
   </div>
 </section>
 
-<!-- ===== APPLICATIONS ===== -->
 <section class="section" id="apps">
   <h2>التطبيقات</h2>
   <p class="subtitle">أدوات مفتوحة المصدر مبنية على نفس المعادلة الماستر</p>
@@ -510,7 +495,6 @@
   </div>
 </section>
 
-<!-- ===== PUBLICATIONS ===== -->
 <section class="section" id="pub">
   <h2>المنشورات</h2>
   <p class="subtitle">أوراق رسمية بأرقام DOI على Zenodo</p>
@@ -547,7 +531,6 @@
   </ul>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer>
   <div>© 2026 محمد عيد عبد العليم بركة — جميع الحقوق محفوظة</div>
   <div class="links">
@@ -557,7 +540,6 @@
   </div>
 </footer>
 
-<!-- ===== 3D SCENE ===== -->
 <script>
 (() => {
   const canvas = document.getElementById('scene');
@@ -569,7 +551,6 @@
   const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
   camera.position.set(0, 1.2, 6.5);
 
-  // --- Surface: y + z = -sech(x) ---
   const X_MAX = 6;
   const NX = 70, NS = 24;
   const positions = [];
@@ -608,7 +589,6 @@
   );
   scene.add(wire);
 
-  // --- Actual trajectory (gold): (y(x), z(x)) with sin^4 ---
   function gammaLanczos(x) {
     if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gammaLanczos(1 - x));
     const C = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
@@ -636,7 +616,6 @@
   }));
   scene.add(trajectory);
 
-  // --- Prime markers (golden) ---
   [2, 3, 5].forEach(p => {
     const x = p;
     const sechx = 1 / Math.cosh(x);
@@ -657,7 +636,6 @@
     scene.add(halo);
   });
 
-  // --- Starfield ---
   const starGeom = new THREE.BufferGeometry();
   const starPos = [];
   for (let i = 0; i < 900; i++) {
@@ -669,7 +647,6 @@
   }));
   scene.add(stars);
 
-  // --- Animation ---
   let t = 0;
   function animate() {
     requestAnimationFrame(animate);
@@ -684,7 +661,6 @@
   }
   animate();
 
-  // --- Resize ---
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (canvas.width !== w || canvas.height !== h) {
@@ -698,10 +674,9 @@
 })();
 </script>
 
-<!-- ===== SCROLL REVEAL ===== -->
 <script>
 (() => {
-  const els = document.querySelectorAll('.pillar, .theorem-card, .app-card, .reveal');
+  const els = document.querySelectorAll('.pillar, .theorem-card, .app-card');
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
